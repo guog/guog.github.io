@@ -2,13 +2,13 @@
 
 ## 主题与保留边界
 
-本站是 guog 的中文技术博客，生产地址为 `https://guog.github.io`。使用 Astro 7.3.8、Tailwind CSS 4、TypeScript、Markdown/MDX、Expressive Code 和 Pagefind。npm 依赖的实际版本以锁文件为准。
+本站是 guog 的中文技术博客，生产地址为 `https://guog.github.io`。使用 Astro 7、Tailwind CSS 4、TypeScript、Markdown/MDX、Expressive Code 和 Pagefind。npm 依赖的实际版本以锁文件为准。
 
 视觉与交互基于 Astro Cactus 8.3.0，固定提交为 [`728f1f4eeb80208398649261d7635f311cafa011`](https://github.com/chrismwilliams/astro-theme-cactus/tree/728f1f4eeb80208398649261d7635f311cafa011)。版权和许可见 [第三方声明](../THIRD_PARTY_NOTICES.md)。
 
 采用上游等宽字体、窄幅页面、导航、页脚、紧凑列表、文章 Masthead、响应式目录和搜索弹窗。页眉与首页保留作者的紧凑定制。界面为英文，文章和个人介绍为中文，HTML 语言仍为 `zh-CN`。不引入 Notes、Webmentions、演示内容、远程字体、动态 OG 图片或额外前端框架。
 
-保留原站的 `blog` 集合、`pubDate`、文章地址、分类与标签元数据及 Giscus 映射。继续使用较新的 Astro 7.3.8，不复制上游的包管理器、检查或部署配置。新增依赖仅为 `@pagefind/component-ui` 与 `@tailwindcss/typography`。页脚按当前定制仅显示作者与年份，不重复主导航。
+保留原站的 `blog` 集合、`pubDate`、文章地址、分类与标签元数据及 Giscus 映射。站点独立维护 Astro 版本、包管理、检查和部署配置。迁移时新增 `@pagefind/component-ui` 与 `@tailwindcss/typography`。页脚按当前定制仅显示作者与年份，不重复主导航。
 
 ## 权威配置入口
 
