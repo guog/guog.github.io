@@ -53,7 +53,7 @@ Skydive 三进程拓扑与云端连接
 
 与标准 WHIP 直接发送 `application/sdp` 不同，Skydive 把会话初始化和 SDP 协商合并到了同一次 `application/json` POST 请求里，整包上限为 10 MiB。请求中的 `session` 字段承载不超过 8 MiB 的 `SkydiveAppBootstrap`（其中 `state_snapshot` 上限 7 MiB，`context` 自定义指令上限 32 KiB），`transport` 字段放本地生成的 SDP offer，同时附带 `instant_connect` 与路由节点 `dot_id`：
 
-```
+```text
 POST /realtime/sd  (Content-Type: application/json, <= 10 MiB)
 
 Req:  { "session": { "model": "...", "context": "...", "state_snapshot": ... }, "transport": { "type": "offer", "sdp": "..." }, "instant_connect": true }
@@ -83,7 +83,7 @@ SCTP 0 号流打开后，客户端并不会立刻进入就绪状态，而是先�
 
 DataChannel 核心事件与全链路测速阶段如下：
 
-```
+```text
 下行事件:  session.created | computer.commands (begin/delta/ready) | computer.safety.* | memory.*.request
 
 上行事件:  input.text.append | computer.command.results | computer.input.nack | telemetry.report
@@ -131,7 +131,7 @@ Skydive 的任务状态和上下文记忆以本地 SQLite（`user_version=4`）�
 
 模型可以通过本地虚拟文件系统（VFS）读写任务级笔记（如 `task1/notes.md`）或跨会话共享记忆（`memory.md`、`preferences.md`），内容以密文保存在 `files` 表中；历史截图（`jpeg`）和音频片段（`wav`）则封装在 `history_blobs` 表里，单条上限 8 MiB。当模型需要回溯更早的上下文时，云端再按页或按分片发起拉取：
 
-```
+```text
 VFS 笔记命令:  list | read | write | append | search | patch  -> 密文存本地 files 表
 
 历史分页拉取:  memory.history.request    -> memory.history.page
